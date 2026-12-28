@@ -84,7 +84,8 @@ ol{margin:0;padding-left:1.4em}ol li{padding:8px 0}
 <section class="band soft" id="alerts" hidden><div class="in" style="display:grid;gap:14px;justify-items:start">
 <h2>Get the daily update on your phone</h2>
 <p id="amsg">This site can send you one notification each morning with the new exploited flaws and the top story.</p>
-<button id="on">Turn on notifications</button>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><button id="on">Turn on notifications</button> <button id="tst" hidden>Test on this phone</button></div>
+<p id="tmsg" aria-live="polite" hidden></p>
 <div id="code" hidden style="display:grid;gap:14px;justify-items:start;width:100%"><p>One step left. Copy this code and save it in GitHub as a secret named <b>PUSH_DEVICES</b>. Keep it private: anyone who has it can send notifications to this phone.</p>
 <textarea id="ct" readonly rows="4" aria-label="Setup code" style="width:100%;font:13px monospace;padding:10px"></textarea>
 <div><button id="cp">Copy code</button> <a class="go" style="margin-left:12px" href="https://github.com/FadyJeb/daily-vulnerabilities/settings/secrets/actions/new">Open GitHub secrets</a></div></div>
@@ -155,13 +156,16 @@ const alerts=async()=>{
  if(!location.hostname.endsWith('.github.io'))return;$('alerts').hidden=$('na').hidden=false;
  if(!('serviceWorker' in navigator&&'PushManager' in window)){$('on').hidden=true;$('amsg').textContent='On an iPhone, open this page in Safari, tap Share, then Add to Home Screen. Open the site from its new icon and come back here to turn on notifications. On Android, use Chrome.';return}
  const reg=await navigator.serviceWorker.register('sw.js');
+ $('tst').hidden=Notification.permission!=='granted';
  if(await reg.pushManager.getSubscription()){$('amsg').textContent='Notifications are turned on for this device. If none arrive, set them up again and replace the code in GitHub.';$('on').textContent='Set up again'}};
 $('on').onclick=async()=>{$('on').disabled=true;try{
  if(await Notification.requestPermission()!=='granted'){$('amsg').textContent='Notifications are blocked for this site. Allow them in your phone’s settings, then try again.';return}
  const reg=await navigator.serviceWorker.ready;await(await reg.pushManager.getSubscription())?.unsubscribe();
  const k=await keys(),sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k.raw});
- $('ct').value=JSON.stringify({sub,pub:b64(k.raw),key:k.key});$('code').hidden=false;$('on').textContent='Set up again';$('amsg').textContent='This phone is ready.'
+ $('ct').value=JSON.stringify({sub,pub:b64(k.raw),key:k.key});$('code').hidden=false;$('on').textContent='Set up again';$('amsg').textContent='This phone is ready.';$('tst').hidden=false
  }catch(e){$('amsg').textContent='Notifications could not be turned on: '+e.message}finally{$('on').disabled=false}};
+// Shows a notification straight from this phone, without GitHub or Apple's servers in between.
+$('tst').onclick=async()=>{$('tmsg').hidden=false;try{const reg=await navigator.serviceWorker.ready;await reg.showNotification('Test from this phone',{body:'Notifications can show on this phone.',icon:'icon-192.png'});$('tmsg').textContent='Test shown at '+new Date().toLocaleTimeString('en-US')+'. If you did not see it, swipe down from the top of the screen to check Notification Center, then check Focus and this app’s notification settings.'}catch(e){$('tmsg').textContent='The test could not be shown: '+e.message}};
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('ct').value);$('cp').textContent='Copied'}catch{$('ct').select()}};
 alerts().catch(e=>{$('amsg').textContent='Notifications could not be set up: '+e.message});news();
 const start=async d=>{if(d?.st)st=d.st;
