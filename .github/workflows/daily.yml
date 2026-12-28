@@ -1,0 +1,28 @@
+name: Daily update
+on:
+  schedule:
+    - cron: '52 4 * * *' # 7:52 AM in Amman
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: daily
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get today's news
+        run: node daily.mjs news
+      - name: Save it to the site
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add news.json
+          git diff --cached --quiet || { git commit -m 'Daily update' && git push; }
+      - name: Send the notification
+        env:
+          PUSH_DEVICES: ${{ secrets.PUSH_DEVICES }}
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts web-push@3.6.7
+          node daily.mjs push
