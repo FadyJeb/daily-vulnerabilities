@@ -1,0 +1,91 @@
+{
+ "date": "2026-12-29",
+ "failed": [],
+ "items": [
+  {
+   "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+   "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+   "source": "The Hacker News"
+  },
+  {
+   "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+   "source": "BleepingComputer"
+  },
+  {
+   "title": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
+   "url": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
+   "source": "SecurityWeek"
+  },
+  {
+   "title": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
+   "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+   "source": "The Hacker News"
+  },
+  {
+   "title": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups",
+   "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+   "source": "The Hacker News"
+  },
+  {
+   "title": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
+   "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+   "source": "The Hacker News"
+  },
+  {
+   "title": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
+   "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+   "source": "The Hacker News"
+  },
+  {
+   "title": "Blackboard confirms security breach behind global LMS outage",
+   "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+   "source": "BleepingComputer"
+  }
+ ],
+ "recent": [
+  "CVE-2026-156442",
+  "CVE-2026-156441",
+  "CVE-2026-125615",
+  "CVE-2026-144980",
+  "CVE-2026-138442",
+  "CVE-2026-145459",
+  "CVE-2026-152070",
+  "CVE-2026-152079",
+  "CVE-2026-146888",
+  "CVE-2026-146879",
+  "CVE-2026-146868",
+  "CVE-2026-146859",
+  "CVE-2026-146857",
+  "CVE-2026-155117",
+  "CVE-2026-155111",
+  "CVE-2026-155112",
+  "CVE-2026-151754",
+  "CVE-2026-154269",
+  "CVE-2026-133146",
+  "CVE-2022-32793",
+  "CVE-2022-26771",
+  "CVE-2024-3157",
+  "CVE-2026-120017",
+  "CVE-2025-29927",
+  "CVE-2026-86934",
+  "CVE-2026-58072",
+  "CVE-2026-58073",
+  "CVE-2026-41225",
+  "CVE-2025-54249",
+  "CVE-2025-4576",
+  "CVE-2025-4123",
+  "CVE-2025-4388",
+  "CVE-2025-46337",
+  "CVE-2024-38474",
+  "CVE-2024-25608",
+  "CVE-2024-37152",
+  "CVE-2023-45648",
+  "CVE-2022-0342",
+  "CVE-2026-142383",
+  "CVE-2026-131524",
+  "CVE-2026-145705",
+  "CVE-2026-142119",
+  "CVE-2026-123903"
+ ]
+}
