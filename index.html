@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily vulnerabilities report</title>
+<meta name="claude:search" content="A daily vulnerability report website: a short security news brief with patching steps, above a searchable list of flaws known to be exploited in attacks, from the CISA KEV catalog. The reader taps a day on the bar chart, searches, or filters by vendor, deadline or ransomware use. Ice blue and deep ink with a hot pink accent. Also called a CVE tracker or threat dashboard.">
+<meta name="description" content="Daily security brief and a searchable list of vulnerabilities known to be exploited.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2306222e' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ff2e7e' d='M10 3h3v10h-3z'/%3E%3Cpath fill='%238cc5d8' d='M3 8h3v5H3z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#0a2c3a);--ink:light-dark(#06222e,#e4f4f9);--panel:light-dark(#fff,#103b4c);--line:light-dark(#a9cfdc,#2a5d72);--pink:#ff2e7e;--bar:light-dark(#5fa9c1,#3d8ba6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3,.name,.big{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:21px}
+p{margin:0;max-width:68ch}small{font-size:14px}a{color:inherit;text-underline-offset:3px}
+.go{display:inline-flex;align-items:center;min-height:44px;font-weight:600;margin-right:20px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}[hidden]{display:none!important}
+button,input,select{font:16px Inter,system-ui,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink)}
+button{cursor:pointer;font-weight:600}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.dark{background:#06222e;color:#e4f4f9}.dark :focus-visible{outline-color:#fff}
+header .in{display:flex;flex-wrap:wrap;gap:0 24px;justify-content:space-between;align-items:center}header.band{padding-block:12px}
+.name{font-size:22px}nav{display:flex;flex-wrap:wrap;gap:0 20px}nav a{display:flex;align-items:center;min-height:44px}
+.hero{padding-top:20px}.hero .in{display:grid;gap:18px}
+#bars{display:flex;align-items:flex-end;gap:clamp(1px,.4vw,5px);height:clamp(180px,32vh,320px);border-bottom:2px solid #8cc5d8}
+#bars button{flex:1;height:100%;min-height:0;padding:0;border:0;border-radius:0;background:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;color:#e4f4f9;font-size:13px;font-weight:600}
+#bars i{display:block;width:100%;background:#5fa9c1}#bars button.wk i{background:var(--pink)}#bars button:hover i,#bars button[aria-pressed=true] i{background:#fff}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+</style>
+<header class="band dark"><div class="in"><span class="name">Daily vulnerabilities report</span><nav aria-label="Sections"><a href="#brief">Brief</a><a href="#list">Exploited flaws</a><a href="#vendors">Vendors</a><a href="#about">About</a></nav></div></header>
+<main>
+<section class="band dark hero"><div class="in">
+<div><h1 id="find">Vulnerabilities attackers are using now</h1><p id="sub" style="margin-top:12px">Loading the exploited list…</p></div>
+<div id="bars" role="group" aria-label="Flaws added per day, last 45 days. Choose a day to filter the list."></div>
+<div class="ends"><span id="d0"></span><span>Flaws added per day. Pink is the last 7 days.</span><span id="d1"></span></div>
+</div></section>
+
+<style>
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px}.lead>div{display:grid;gap:12px;align-content:start}
+.pink{background:var(--pink);color:#06222e}.pink :focus-visible{outline-color:#06222e}
+ol{margin:0;padding-left:1.4em}ol li{padding:8px 0}
+#news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}
+#news article{display:grid;gap:8px;align-content:start;border-top:1px solid var(--ink);padding-top:14px}
+@media(max-width:640px){.lead,#news{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band pink" id="brief"><div class="in lead">
+<div><small id="bdate"></small><h2 id="lt"></h2><p id="lb"></p><a class="go" id="lu" href="#brief"></a></div>
+<div><h3>What to do</h3><ol id="ls"></ol></div>
+</div></section>
+<section class="band"><div class="in"><h2 style="margin-bottom:24px">Also in the brief</h2><div id="news"></div></div></section>
+
+<style>
+#list{background:var(--panel)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.tools input{flex:1 1 240px}.tools select{flex:0 1 220px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px 40px;padding:22px 0;border-top:1px solid var(--line)}
+.row>div{display:grid;gap:6px;align-content:start}.row p{overflow-wrap:anywhere}
+.row b.r{justify-self:start;background:var(--pink);color:#06222e;padding:2px 8px;border-radius:4px;font-size:14px}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="list"><div class="in">
+<h2>Known exploited flaws</h2>
+<div class="tools"><input id="q" type="search" placeholder="Search CVE, product or words" aria-label="Search flaws"><select id="ven" aria-label="Vendor"><option value="">All vendors</option></select></div>
+<div class="chips" id="chips" role="group" aria-label="Filter flaws"></div>
+<p id="count" aria-live="polite" style="margin:18px 0"></p>
+<div id="rows"></div><button id="more">Show more</button>
+</div></section>
+
+<style>
+#vb button{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:14px;align-items:center;width:100%;border:0;background:none;padding:4px 0;text-align:left}
+#vb i{display:block;height:24px;background:var(--bar)}#vb button:first-child i{background:var(--pink)}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px 64px}.figs{display:grid;gap:18px;align-content:start}.big{font-size:44px;display:block}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}#vb button{grid-template-columns:104px minmax(0,1fr) 32px}}
+</style>
+<section class="band" id="vendors"><div class="in two">
+<div><h2 style="margin-bottom:16px">Vendors hit most in the last 90 days</h2><div id="vb"></div></div>
+<div class="figs" id="figs"></div>
+</div></section>
+</main>
+<footer class="band dark" id="about"><div class="in" style="display:grid;gap:10px">
+<h2>About this report</h2>
+<p>The exploited list is the <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA Known Exploited Vulnerabilities catalog</a>. Its deadlines are binding on US federal agencies; for everyone else they show how urgent a fix is. The catalog leaves out flaws with no confirmed attacks.</p>
+<p>The brief is written from public security news. Follow each source link and your vendor’s advisory before you act. This site is not run or endorsed by CISA.</p>
+<small id="fresh"></small></div></footer>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const safe=u=>/^https:\/\//.test(u)?E(u):'#';
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ago=n=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()-n);return iso(d)};
+const nice=(s,y)=>new Date(s+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',...(y?{year:'numeric'}:{})});
+let all=[],st={q:'',ven:'',chip:'all',day:''},n=20;
+const kinds=[['all','All'],['week','Added in 7 days'],['due','Deadline ahead'],['ran','Used in ransomware']];
+const save=()=>window.claude?.hot?.snapshot?.(()=>({st}));
+const pick=()=>{const w=ago(6),t=ago(0),words=st.q.toLowerCase().split(/\s+/).filter(Boolean);
+ return all.filter(x=>(!st.ven||x.v===st.ven)&&(!st.day||x.a===st.day)&&(st.chip==='all'||(st.chip==='week'?x.a>=w:st.chip==='due'?x.due>=t:x.r))&&words.every(k=>x.s.includes(k)))};
+const list=()=>{
+ $('chips').innerHTML=kinds.map(([k,l])=>`<button id="c-${k}" data-k="${k}" aria-pressed="${st.chip===k}">${l}</button>`).join('')+(st.day?`<button id="c-day" data-k="day" aria-pressed="true">Added ${nice(st.day)} ×</button>`:'');
+ document.querySelectorAll('#bars button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===st.day));
+ const r=pick(),t=ago(0);
+ $('count').textContent=r.length?`${r.length.toLocaleString('en-US')} ${r.length===1?'flaw':'flaws'}, newest first`:'No flaws match. Try fewer words or another filter.';
+ $('rows').innerHTML=r.slice(0,n).map(x=>`<div class="row"><div><small>${E(x.id)} · ${E(x.v)} ${E(x.p)}</small><h3>${E(x.n)}</h3><p>${E(x.d)}</p><div><a class="go" href="https://nvd.nist.gov/vuln/detail/${encodeURIComponent(x.id)}">Details at NVD</a>${x.u?`<a class="go" href="${safe(x.u)}">Vendor or fix link</a>`:''}</div></div><div><span>Added ${nice(x.a,1)}</span><span>${x.due<t?'Deadline passed':'Fix by'} ${nice(x.due,1)}</span>${x.r?'<b class="r">Used in ransomware</b>':''}</div></div>`).join('');
+ $('more').hidden=r.length<=n;save()};
+const draw=()=>{
+ const by={},w=ago(6),c=all.filter(x=>x.a>=w).length;all.forEach(x=>by[x.a]=(by[x.a]||0)+1);
+ const days=[...Array(45)].map((_,i)=>ago(44-i)),mx=Math.max(1,...days.map(d=>by[d]||0));
+ $('find').textContent=c?`${c} exploited ${c===1?'flaw was':'flaws were'} added in the last 7 days`:'No exploited flaws were added in the last 7 days';
+ const last=all[0].a,vs=[...new Set(all.filter(x=>x.a===last).map(x=>x.v))];
+ $('sub').textContent=`The latest came on ${nice(last)}: ${vs.slice(0,4).join(', ')}${vs.length>4?' and others':''}. Choose a day to see its flaws.`;
+ $('bars').innerHTML=days.map(d=>{const k=by[d]||0;return `<button data-d="${d}" class="${d>=w?'wk':''}" ${k?'':'disabled'} aria-label="${nice(d)}: ${k} added">${k||''}<i style="height:${k/mx*88}%"></i></button>`}).join('');
+ $('d0').textContent=nice(days[0]);$('d1').textContent='Today';
+ const q=ago(89),v={};all.forEach(x=>{if(x.a>=q)v[x.v]=(v[x.v]||0)+1});
+ const top=Object.entries(v).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ $('vb').innerHTML=top.map(([k,c])=>`<button data-v="${E(k)}"><span>${E(k)}</span><i style="width:${c/top[0][1]*100}%"></i><span>${c}</span></button>`).join('');
+ const y=String(new Date().getFullYear()),f=k=>k.toLocaleString('en-US');
+ $('figs').innerHTML=[[f(all.length),'flaws in the catalog'],[f(all.filter(x=>x.a.startsWith(y)).length),'added in '+y],[f(all.filter(x=>x.r).length),'known to be used in ransomware']].map(([a,b])=>`<div><span class="big">${a}</span>${b}</div>`).join('');
+ $('ven').innerHTML='<option value="">All vendors</option>'+[...new Set(all.map(x=>x.v))].sort((a,b)=>a.localeCompare(b)).map(v=>`<option>${E(v)}</option>`).join('');
+ $('ven').value=st.ven;$('q').value=st.q;list()};
+const use=a=>{a.forEach(x=>x.s=[x.id,x.v,x.p,x.n,x.d].join(' ').toLowerCase());all=a.sort((p,q)=>q.a.localeCompare(p.a));draw()};
+const jump=()=>$('list').scrollIntoView();
+$('bars').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){const d=b.dataset.d;st=st.day===d?{...st,day:''}:{q:'',ven:'',chip:'all',day:d};$('q').value=st.q;$('ven').value=st.ven;n=20;list();if(st.day)jump()}};
+$('vb').onclick=e=>{const b=e.target.closest('button');if(b){st={q:'',ven:b.dataset.v,chip:'all',day:''};$('q').value='';$('ven').value=st.ven;n=20;list();jump()}};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.k;if(k==='day')st.day='';else st.chip=k;n=20;list();($('c-'+k)||$('c-all')).focus()}};
+$('q').oninput=()=>{st.q=$('q').value;n=20;list()};$('ven').onchange=()=>{st.ven=$('ven').value;n=20;list()};
+$('more').onclick=()=>{n+=20;list()};
+const brief=b=>{const l=b.lead;$('bdate').textContent=`Brief for ${nice(b.date,1)} · Top story`;$('lt').textContent=l.title;$('lb').textContent=l.body;$('lu').textContent='Read at '+l.source;$('lu').href=/^https:/.test(l.url)?l.url:'#';
+ $('ls').innerHTML=l.steps.map(s=>`<li>${E(s)}</li>`).join('');
+ $('news').innerHTML=b.stories.map(s=>`<article><small>${E(s.kind)}</small><h3>${E(s.title)}</h3><p>${E(s.body)}</p><a class="go" href="${safe(s.url)}">Read at ${E(s.source)}</a></article>`).join('')};
+const get=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+// The catalog's official GitHub copy. Works on normal hosts; where it is blocked the saved copy stays.
+const LIVE='https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json';
+const slim=v=>({id:v.cveID,v:v.vendorProject.trim(),p:v.product.trim(),n:v.vulnerabilityName.trim(),d:v.shortDescription.trim(),a:v.dateAdded,due:v.dueDate,r:+(v.knownRansomwareCampaignUse==='Known'),u:(v.notes?.match(/https:\/\/[^\s;]+/g)||[]).find(u=>!/nvd\.nist\.gov|cisa\.gov/.test(u))||''});
+const start=async d=>{if(d?.st)st=d.st;
+ get('brief.json').then(brief).catch(()=>{$('lt').textContent='The brief could not be loaded'});
+ let ok=0;
+ const saved=get('kev.json').then(a=>{if(!ok){use(a);$('fresh').textContent=`Showing the saved copy of the list. Its newest entry is from ${nice(all[0].a,1)}.`}}).catch(()=>{});
+ try{const j=await get(LIVE);ok=1;use(j.vulnerabilities.map(slim));$('fresh').textContent=`List loaded live. Catalog released ${nice(j.dateReleased.slice(0,10),1)}.`}
+ catch{await saved;if(!all.length)$('sub').textContent='The list could not be loaded. Reload the page to try again.'}};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}</script></body></html>
