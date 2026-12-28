@@ -5,6 +5,7 @@
 <meta name="description" content="Daily security brief and a searchable list of vulnerabilities known to be exploited.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23111' d='M0 0h16v16H0z'/%3E%3Cpath fill='%237ab0ff' d='M10 3h3v10h-3z'/%3E%3Cpath fill='%23bbb' d='M3 8h3v5H3z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#eee);--panel:var(--bg);--soft:light-dark(#f4f4f4,#1d1d1d);--line:light-dark(#ddd,#383838);--acc:light-dark(#1a5fd0,#7ab0ff);--bar:light-dark(#b8b8b8,#666)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -30,7 +31,7 @@ header .in{display:flex;flex-wrap:wrap;gap:0 24px;justify-content:space-between;
 #bars i{display:block;width:100%;background:var(--bar)}#bars button.wk i{background:var(--acc)}#bars button:hover i,#bars button[aria-pressed=true] i{background:var(--ink)}
 .ends{display:flex;justify-content:space-between;gap:12px;font-size:14px}
 </style>
-<header class="band"><div class="in"><span class="name">Daily vulnerabilities report</span><nav aria-label="Sections"><a href="#brief">Brief</a><a href="#list">Exploited flaws</a><a href="#vendors">Vendors</a><a href="#about">About</a></nav></div></header>
+<header class="band"><div class="in"><span class="name">Daily vulnerabilities report</span><nav aria-label="Sections"><a href="#brief">Brief</a><a href="#list">Exploited flaws</a><a href="#vendors">Vendors</a><a href="#alerts" id="na" hidden>Phone alerts</a><a href="#about">About</a></nav></div></header>
 <main>
 <section class="band hero"><div class="in">
 <div><h1 id="find">Vulnerabilities attackers are using now</h1><p id="sub" style="margin-top:12px">Loading the exploited list…</p></div>
@@ -46,11 +47,12 @@ ol{margin:0;padding-left:1.4em}ol li{padding:8px 0}
 #news article{display:grid;gap:8px;align-content:start;border-top:1px solid var(--ink);padding-top:14px}
 @media(max-width:640px){.lead,#news{grid-template-columns:minmax(0,1fr)}}
 </style>
+<section class="band soft" id="today" hidden><div class="in"><small id="ndate"></small><h2 style="margin-bottom:12px">Security news from the last 24 hours</h2><ul id="heads" style="margin:0;padding-left:1.2em"></ul></div></section>
 <section class="band soft" id="brief"><div class="in lead">
 <div><small id="bdate"></small><h2 id="lt"></h2><p id="lb"></p><a class="go" id="lu" href="#brief"></a></div>
 <div><h3>What to do</h3><ol id="ls"></ol></div>
 </div></section>
-<section class="band"><div class="in"><h2 style="margin-bottom:24px">Also in the brief</h2><div id="news"></div></div></section>
+<section class="band" id="also"><div class="in"><h2 style="margin-bottom:24px">Also in the brief</h2><div id="news"></div></div></section>
 
 <style>
 #list{background:var(--panel)}
@@ -78,6 +80,14 @@ ol{margin:0;padding-left:1.4em}ol li{padding:8px 0}
 <section class="band" id="vendors"><div class="in two">
 <div><h2 style="margin-bottom:16px">Vendors hit most in the last 90 days</h2><div id="vb"></div></div>
 <div class="figs" id="figs"></div>
+</div></section>
+<section class="band soft" id="alerts" hidden><div class="in" style="display:grid;gap:14px;justify-items:start">
+<h2>Get the daily update on your phone</h2>
+<p id="amsg">This site can send you one notification each morning with the new exploited flaws and the top story.</p>
+<button id="on">Turn on notifications</button>
+<div id="code" hidden style="display:grid;gap:14px;justify-items:start;width:100%"><p>One step left. Copy this code and save it in GitHub as a secret named <b>PUSH_DEVICES</b>. Keep it private: anyone who has it can send notifications to this phone.</p>
+<textarea id="ct" readonly rows="4" aria-label="Setup code" style="width:100%;font:13px monospace;padding:10px"></textarea>
+<div><button id="cp">Copy code</button> <a class="go" style="margin-left:12px" href="https://github.com/FadyJeb/daily-vulnerabilities/settings/secrets/actions/new">Open GitHub secrets</a></div></div>
 </div></section>
 </main>
 <footer class="band" id="about"><div class="in" style="display:grid;gap:10px">
@@ -132,6 +142,28 @@ const get=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
 // The catalog's official GitHub copy. Works on normal hosts; where it is blocked the saved copy stays.
 const LIVE='https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json';
 const slim=v=>({id:v.cveID,v:v.vendorProject.trim(),p:v.product.trim(),n:v.vulnerabilityName.trim(),d:v.shortDescription.trim(),a:v.dateAdded,due:v.dueDate,r:+(v.knownRansomwareCampaignUse==='Known'),u:(v.notes?.match(/https:\/\/[^\s;]+/g)||[]).find(u=>!/nvd\.nist\.gov|cisa\.gov/.test(u))||''});
+// Today's headlines, written each morning by the repository's daily job. They replace an older brief.
+const news=async()=>{const [b,x]=await Promise.all([get('brief.json').catch(()=>null),get('https://raw.githubusercontent.com/FadyJeb/daily-vulnerabilities/main/news.json').catch(()=>null)]);
+ if(!x?.items?.length||b?.date>=x.date)return;
+ $('ndate').textContent='Updated '+nice(x.date,1);
+ $('heads').innerHTML=x.items.map(i=>`<li style="padding:8px 0"><a href="${safe(i.url)}">${E(i.title)}</a> <small>${E(i.source)}</small></li>`).join('')||'<li>No security news was found today.</li>';
+ $('today').hidden=false;$('brief').hidden=$('also').hidden=true;document.querySelector('nav a').href='#today'};
+// Phone alerts. The keys are made on this phone and are only shown to its owner.
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const keys=async()=>{const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign']);return{raw:await crypto.subtle.exportKey('raw',k.publicKey),key:(await crypto.subtle.exportKey('jwk',k.privateKey)).d}};
+const alerts=async()=>{
+ if(!location.hostname.endsWith('.github.io'))return;$('alerts').hidden=$('na').hidden=false;
+ if(!('serviceWorker' in navigator&&'PushManager' in window)){$('on').hidden=true;$('amsg').textContent='On an iPhone, open this page in Safari, tap Share, then Add to Home Screen. Open the site from its new icon and come back here to turn on notifications. On Android, use Chrome.';return}
+ const reg=await navigator.serviceWorker.register('sw.js');
+ if(await reg.pushManager.getSubscription()){$('amsg').textContent='Notifications are turned on for this device. If none arrive, set them up again and replace the code in GitHub.';$('on').textContent='Set up again'}};
+$('on').onclick=async()=>{$('on').disabled=true;try{
+ if(await Notification.requestPermission()!=='granted'){$('amsg').textContent='Notifications are blocked for this site. Allow them in your phone’s settings, then try again.';return}
+ const reg=await navigator.serviceWorker.ready;await(await reg.pushManager.getSubscription())?.unsubscribe();
+ const k=await keys(),sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k.raw});
+ $('ct').value=JSON.stringify({sub,pub:b64(k.raw),key:k.key});$('code').hidden=false;$('on').textContent='Set up again';$('amsg').textContent='This phone is ready.'
+ }catch(e){$('amsg').textContent='Notifications could not be turned on: '+e.message}finally{$('on').disabled=false}};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('ct').value);$('cp').textContent='Copied'}catch{$('ct').select()}};
+alerts().catch(e=>{$('amsg').textContent='Notifications could not be set up: '+e.message});news();
 const start=async d=>{if(d?.st)st=d.st;
  get('brief.json').then(brief).catch(()=>{$('lt').textContent='The brief could not be loaded'});
  let ok=0;
