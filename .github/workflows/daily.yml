@@ -12,6 +12,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # always start from the newest files, also on a re-run
       - name: Get today's news
         run: node daily.mjs news
       - name: Save it to the site
