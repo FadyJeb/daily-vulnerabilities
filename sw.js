@@ -5,7 +5,7 @@ self.addEventListener('push', e => {
   let d = {};
   try { d = e.data.json(); } catch {}
   e.waitUntil(self.registration.showNotification(d.title || 'Daily vulnerabilities report', {
-    body: d.body || 'Today’s update is ready.', icon: 'icon-192.png', tag: 'daily'
+    body: d.body || 'Today’s update is ready.', icon: 'icon-192.png'
   }));
 });
 self.addEventListener('notificationclick', e => {
