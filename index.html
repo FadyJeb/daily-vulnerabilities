@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daily vulnerabilities report</title>
-<meta name="claude:search" content="A daily vulnerability report website: a short security news brief with patching steps, above a searchable list of flaws known to be exploited in attacks, from the CISA KEV catalog. The reader taps a day on the bar chart, searches, or filters by vendor, deadline or ransomware use. Ice blue and deep ink with a hot pink accent. Also called a CVE tracker or threat dashboard.">
+<meta name="claude:search" content="A daily vulnerability report website: a short security news brief with patching steps, above a searchable list of flaws known to be exploited in attacks, from the CISA KEV catalog. The reader taps a day on the bar chart, searches, or filters by vendor, deadline or ransomware use. Plain white with black text and one blue accent. Also called a CVE tracker or threat dashboard.">
 <meta name="description" content="Daily security brief and a searchable list of vulnerabilities known to be exploited.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2306222e' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ff2e7e' d='M10 3h3v10h-3z'/%3E%3Cpath fill='%238cc5d8' d='M3 8h3v5H3z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23111' d='M0 0h16v16H0z'/%3E%3Cpath fill='%237ab0ff' d='M10 3h3v10h-3z'/%3E%3Cpath fill='%23bbb' d='M3 8h3v5H3z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#0a2c3a);--ink:light-dark(#06222e,#e4f4f9);--panel:light-dark(#fff,#103b4c);--line:light-dark(#a9cfdc,#2a5d72);--pink:#ff2e7e;--bar:light-dark(#5fa9c1,#3d8ba6)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#eee);--panel:var(--bg);--soft:light-dark(#f4f4f4,#1d1d1d);--line:light-dark(#ddd,#383838);--acc:light-dark(#1a5fd0,#7ab0ff);--bar:light-dark(#b8b8b8,#666)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -15,38 +15,38 @@ h1,h2,h3,.name,.big{font-family:"Space Grotesk",system-ui,sans-serif;font-weight
 h1{font-size:clamp(32px,5vw,52px);line-height:1.05}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:21px}
 p{margin:0;max-width:68ch}small{font-size:14px}a{color:inherit;text-underline-offset:3px}
 .go{display:inline-flex;align-items:center;min-height:44px;font-weight:600;margin-right:20px}
-:focus-visible{outline:3px solid var(--pink);outline-offset:3px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}[hidden]{display:none!important}
 button,input,select{font:16px Inter,system-ui,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink)}
 button{cursor:pointer;font-weight:600}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-.dark{background:#06222e;color:#e4f4f9}.dark :focus-visible{outline-color:#fff}
+header{border-bottom:1px solid var(--line)}footer,#list,#vendors{border-top:1px solid var(--line)}
 header .in{display:flex;flex-wrap:wrap;gap:0 24px;justify-content:space-between;align-items:center}header.band{padding-block:12px}
 .name{font-size:22px}nav{display:flex;flex-wrap:wrap;gap:0 20px}nav a{display:flex;align-items:center;min-height:44px}
 .hero{padding-top:20px}.hero .in{display:grid;gap:18px}
-#bars{display:flex;align-items:flex-end;gap:clamp(1px,.4vw,5px);height:clamp(180px,32vh,320px);border-bottom:2px solid #8cc5d8}
-#bars button{flex:1;height:100%;min-height:0;padding:0;border:0;border-radius:0;background:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;color:#e4f4f9;font-size:13px;font-weight:600}
-#bars i{display:block;width:100%;background:#5fa9c1}#bars button.wk i{background:var(--pink)}#bars button:hover i,#bars button[aria-pressed=true] i{background:#fff}
+#bars{display:flex;align-items:flex-end;gap:clamp(1px,.4vw,5px);height:clamp(180px,32vh,320px);border-bottom:2px solid var(--line)}
+#bars button{flex:1;height:100%;min-height:0;padding:0;border:0;border-radius:0;background:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;color:var(--ink);font-size:13px;font-weight:600}
+#bars i{display:block;width:100%;background:var(--bar)}#bars button.wk i{background:var(--acc)}#bars button:hover i,#bars button[aria-pressed=true] i{background:var(--ink)}
 .ends{display:flex;justify-content:space-between;gap:12px;font-size:14px}
 </style>
-<header class="band dark"><div class="in"><span class="name">Daily vulnerabilities report</span><nav aria-label="Sections"><a href="#brief">Brief</a><a href="#list">Exploited flaws</a><a href="#vendors">Vendors</a><a href="#about">About</a></nav></div></header>
+<header class="band"><div class="in"><span class="name">Daily vulnerabilities report</span><nav aria-label="Sections"><a href="#brief">Brief</a><a href="#list">Exploited flaws</a><a href="#vendors">Vendors</a><a href="#about">About</a></nav></div></header>
 <main>
-<section class="band dark hero"><div class="in">
+<section class="band hero"><div class="in">
 <div><h1 id="find">Vulnerabilities attackers are using now</h1><p id="sub" style="margin-top:12px">Loading the exploited list…</p></div>
 <div id="bars" role="group" aria-label="Flaws added per day, last 45 days. Choose a day to filter the list."></div>
-<div class="ends"><span id="d0"></span><span>Flaws added per day. Pink is the last 7 days.</span><span id="d1"></span></div>
+<div class="ends"><span id="d0"></span><span>Flaws added per day. Blue is the last 7 days.</span><span id="d1"></span></div>
 </div></section>
 
 <style>
 .lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px}.lead>div{display:grid;gap:12px;align-content:start}
-.pink{background:var(--pink);color:#06222e}.pink :focus-visible{outline-color:#06222e}
+.soft{background:var(--soft)}
 ol{margin:0;padding-left:1.4em}ol li{padding:8px 0}
 #news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}
 #news article{display:grid;gap:8px;align-content:start;border-top:1px solid var(--ink);padding-top:14px}
 @media(max-width:640px){.lead,#news{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band pink" id="brief"><div class="in lead">
+<section class="band soft" id="brief"><div class="in lead">
 <div><small id="bdate"></small><h2 id="lt"></h2><p id="lb"></p><a class="go" id="lu" href="#brief"></a></div>
 <div><h3>What to do</h3><ol id="ls"></ol></div>
 </div></section>
@@ -58,7 +58,7 @@ ol{margin:0;padding-left:1.4em}ol li{padding:8px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px 40px;padding:22px 0;border-top:1px solid var(--line)}
 .row>div{display:grid;gap:6px;align-content:start}.row p{overflow-wrap:anywhere}
-.row b.r{justify-self:start;background:var(--pink);color:#06222e;padding:2px 8px;border-radius:4px;font-size:14px}
+.row b.r{justify-self:start;color:var(--acc);border:1px solid;padding:2px 8px;border-radius:4px;font-size:14px}
 @media(max-width:640px){.row{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="list"><div class="in">
@@ -71,7 +71,7 @@ ol{margin:0;padding-left:1.4em}ol li{padding:8px 0}
 
 <style>
 #vb button{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:14px;align-items:center;width:100%;border:0;background:none;padding:4px 0;text-align:left}
-#vb i{display:block;height:24px;background:var(--bar)}#vb button:first-child i{background:var(--pink)}
+#vb i{display:block;height:24px;background:var(--bar)}#vb button:first-child i{background:var(--acc)}
 .two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px 64px}.figs{display:grid;gap:18px;align-content:start}.big{font-size:44px;display:block}
 @media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}#vb button{grid-template-columns:104px minmax(0,1fr) 32px}}
 </style>
@@ -80,7 +80,7 @@ ol{margin:0;padding-left:1.4em}ol li{padding:8px 0}
 <div class="figs" id="figs"></div>
 </div></section>
 </main>
-<footer class="band dark" id="about"><div class="in" style="display:grid;gap:10px">
+<footer class="band" id="about"><div class="in" style="display:grid;gap:10px">
 <h2>About this report</h2>
 <p>The exploited list is the <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA Known Exploited Vulnerabilities catalog</a>. Its deadlines are binding on US federal agencies; for everyone else they show how urgent a fix is. The catalog leaves out flaws with no confirmed attacks.</p>
 <p>The brief is written from public security news. Follow each source link and your vendor’s advisory before you act. This site is not run or endorsed by CISA.</p>
