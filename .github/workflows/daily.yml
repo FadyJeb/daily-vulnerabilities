@@ -24,7 +24,7 @@ jobs:
           git diff --cached --quiet || { git commit -m 'Daily update' && git push; }
       - name: Send the notification
         env:
-          PUSH_DEVICES: ${{ secrets.PUSH_DEVICES }}
+          PUSH_DEVICES: ${{ secrets.PUSH_NOTIFICATION }}
         run: |
           npm install --no-save --no-package-lock --ignore-scripts web-push@3.6.7
           node daily.mjs push
