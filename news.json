@@ -3,47 +3,50 @@
  "failed": [],
  "items": [
   {
-   "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+   "title": "PaperCut Rolls Out Patches for Exploited Zero-Days",
+   "url": "https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/",
+   "source": "SecurityWeek"
+  },
+  {
+   "title": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+   "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+   "source": "The Hacker News"
+  },
+  {
+   "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+   "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+   "source": "The Hacker News"
+  },
+  {
+   "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Exploit, and More",
    "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+   "source": "The Hacker News"
+  },
+  {
+   "title": "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
+   "url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
+   "source": "The Hacker News"
+  },
+  {
+   "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
+   "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+   "source": "The Hacker News"
+  },
+  {
+   "title": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+   "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
    "source": "The Hacker News"
   },
   {
    "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
    "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
    "source": "BleepingComputer"
-  },
-  {
-   "title": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
-   "url": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
-   "source": "SecurityWeek"
-  },
-  {
-   "title": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
-   "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
-   "source": "The Hacker News"
-  },
-  {
-   "title": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups",
-   "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
-   "source": "The Hacker News"
-  },
-  {
-   "title": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
-   "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
-   "source": "The Hacker News"
-  },
-  {
-   "title": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
-   "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
-   "source": "The Hacker News"
-  },
-  {
-   "title": "Blackboard confirms security breach behind global LMS outage",
-   "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
-   "source": "BleepingComputer"
   }
  ],
  "recent": [
+  "CVE-2026-152654",
+  "CVE-2026-139968",
+  "CVE-2026-155261",
   "CVE-2026-156442",
   "CVE-2026-156441",
   "CVE-2026-125615",
