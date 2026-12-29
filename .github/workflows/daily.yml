@@ -1,7 +1,12 @@
 name: Daily update
 on:
   schedule:
-    - cron: '52 4 * * *' # 7:52 AM in Amman
+    # GitHub can start a schedule late or skip it, so there are several chances each morning.
+    # The first one that works sends the notification; the rest stop at the first step.
+    - cron: '17,52 4 * * *' # 7:17 and 7:52 AM in Amman
+    - cron: '23 5 * * *' # 8:23 AM
+    - cron: '11 6 * * *' # 9:11 AM
+    - cron: '37 7 * * *' # 10:37 AM
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,17 +19,32 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main # always start from the newest files, also on a re-run
+      - name: Check whether today's notification was already sent
+        id: check
+        run: |
+          today=$(TZ=Asia/Amman date +%F)
+          echo "today=$today" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(cat last-sent.txt 2>/dev/null)" = "$today" ]; then echo 'Already sent today.'; else echo 'go=yes' >> "$GITHUB_OUTPUT"; fi
       - name: Get today's news
+        if: steps.check.outputs.go == 'yes'
         run: node daily.mjs news
       - name: Save it to the site
+        if: steps.check.outputs.go == 'yes'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add news.json
           git diff --cached --quiet || { git commit -m 'Daily update' && git push; }
       - name: Send the notification
+        if: steps.check.outputs.go == 'yes'
         env:
           PUSH_DEVICES: ${{ secrets.PUSH_NOTIFICATION }}
         run: |
           npm install --no-save --no-package-lock --ignore-scripts web-push@3.6.7
           node daily.mjs push
+      - name: Remember that it was sent
+        if: steps.check.outputs.go == 'yes'
+        run: |
+          echo '${{ steps.check.outputs.today }}' > last-sent.txt
+          git add last-sent.txt
+          git diff --cached --quiet || { git commit -m 'Notification sent' && git push; }
