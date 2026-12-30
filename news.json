@@ -1,31 +1,36 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "failed": [],
  "items": [
   {
-   "title": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type and Rocket Software Flaws",
+   "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+   "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+   "source": "The Hacker News"
+  },
+  {
+   "title": "PaperCut patches seven flaws exploited in zero-day attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+   "source": "BleepingComputer"
+  },
+  {
+   "title": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws",
    "url": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
    "source": "The Hacker News"
   },
   {
-   "title": "PaperCut Rolls Out Patches for Exploited Zero-Days",
-   "url": "https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/",
+   "title": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
+   "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
    "source": "SecurityWeek"
   },
   {
-   "title": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
-   "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
-   "source": "The Hacker News"
+   "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+   "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+   "source": "BleepingComputer"
   },
   {
-   "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
-   "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
-   "source": "The Hacker News"
-  },
-  {
-   "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Exploit, and More",
-   "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
-   "source": "The Hacker News"
+   "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+   "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
+   "source": "BleepingComputer"
   },
   {
    "title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
@@ -33,17 +38,16 @@
    "source": "The Hacker News"
   },
   {
-   "title": "Citrix Cloud Service Hacked via Known Apache Vulnerability",
-   "url": "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/",
-   "source": "SecurityWeek"
-  },
-  {
-   "title": "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
-   "url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
+   "title": "QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough",
+   "url": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html",
    "source": "The Hacker News"
   }
  ],
  "recent": [
+  "CVE-2026-161211",
+  "CVE-2026-52728",
+  "CVE-2020-15175",
+  "CVE-2026-149358",
   "CVE-2026-152654",
   "CVE-2026-139968",
   "CVE-2026-155261",
@@ -87,8 +91,6 @@
   "CVE-2022-0342",
   "CVE-2026-142383",
   "CVE-2026-131524",
-  "CVE-2026-145705",
-  "CVE-2026-142119",
-  "CVE-2026-123903"
+  "CVE-2026-145705"
  ]
 }
