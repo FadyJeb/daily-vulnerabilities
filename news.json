@@ -1,49 +1,57 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "failed": [],
  "items": [
   {
-   "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
-   "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
-   "source": "The Hacker News"
-  },
-  {
-   "title": "PaperCut patches seven flaws exploited in zero-day attacks",
-   "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
-   "source": "BleepingComputer"
-  },
-  {
-   "title": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws",
-   "url": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
-   "source": "The Hacker News"
-  },
-  {
-   "title": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
-   "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+   "title": "Third VMware vCenter Flaw Flagged as Exploited in Two Months",
+   "url": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
    "source": "SecurityWeek"
   },
   {
-   "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
-   "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
-   "source": "BleepingComputer"
-  },
-  {
-   "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
-   "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
-   "source": "BleepingComputer"
-  },
-  {
-   "title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
-   "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
+   "title": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+   "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
    "source": "The Hacker News"
   },
   {
-   "title": "QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough",
-   "url": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html",
+   "title": "CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
+   "url": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
+   "source": "SecurityWeek"
+  },
+  {
+   "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+   "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
    "source": "The Hacker News"
+  },
+  {
+   "title": "New Vim flaw allows Linux, macOS command execution when opening files",
+   "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+   "source": "BleepingComputer"
+  },
+  {
+   "title": "26-year-old Linux glibc flaw gives hackers root on most distros",
+   "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
+   "source": "BleepingComputer"
+  },
+  {
+   "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+   "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+   "source": "The Hacker News"
+  },
+  {
+   "title": "In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor",
+   "url": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
+   "source": "SecurityWeek"
   }
  ],
  "recent": [
+  "CVE-2026-107105",
+  "CVE-2026-149566",
+  "CVE-2026-13403",
+  "CVE-2026-107101",
+  "CVE-2026-94182",
+  "CVE-2026-160616",
+  "CVE-2026-160618",
+  "CVE-2026-160619",
   "CVE-2026-161211",
   "CVE-2026-52728",
   "CVE-2020-15175",
@@ -69,28 +77,6 @@
   "CVE-2026-155112",
   "CVE-2026-151754",
   "CVE-2026-154269",
-  "CVE-2026-133146",
-  "CVE-2022-32793",
-  "CVE-2022-26771",
-  "CVE-2024-3157",
-  "CVE-2026-120017",
-  "CVE-2025-29927",
-  "CVE-2026-86934",
-  "CVE-2026-58072",
-  "CVE-2026-58073",
-  "CVE-2026-41225",
-  "CVE-2025-54249",
-  "CVE-2025-4576",
-  "CVE-2025-4123",
-  "CVE-2025-4388",
-  "CVE-2025-46337",
-  "CVE-2024-38474",
-  "CVE-2024-25608",
-  "CVE-2024-37152",
-  "CVE-2023-45648",
-  "CVE-2022-0342",
-  "CVE-2026-142383",
-  "CVE-2026-131524",
-  "CVE-2026-145705"
+  "CVE-2026-133146"
  ]
 }
