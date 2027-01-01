@@ -1,49 +1,50 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "failed": [],
  "items": [
   {
-   "title": "Third VMware vCenter Flaw Flagged as Exploited in Two Months",
-   "url": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
-   "source": "SecurityWeek"
-  },
-  {
-   "title": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
-   "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+   "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+   "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
    "source": "The Hacker News"
   },
   {
-   "title": "CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
-   "url": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
-   "source": "SecurityWeek"
-  },
-  {
-   "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
-   "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+   "title": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+   "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
    "source": "The Hacker News"
   },
   {
-   "title": "New Vim flaw allows Linux, macOS command execution when opening files",
-   "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+   "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+   "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+   "source": "The Hacker News"
+  },
+  {
+   "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+   "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+   "source": "The Hacker News"
+  },
+  {
+   "title": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+   "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+   "source": "The Hacker News"
+  },
+  {
+   "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+   "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+   "source": "The Hacker News"
+  },
+  {
+   "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+   "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
    "source": "BleepingComputer"
   },
   {
-   "title": "26-year-old Linux glibc flaw gives hackers root on most distros",
-   "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
+   "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+   "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
    "source": "BleepingComputer"
-  },
-  {
-   "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
-   "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
-   "source": "The Hacker News"
-  },
-  {
-   "title": "In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor",
-   "url": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
-   "source": "SecurityWeek"
   }
  ],
  "recent": [
+  "CVE-2026-160777",
   "CVE-2026-107105",
   "CVE-2026-149566",
   "CVE-2026-13403",
@@ -74,9 +75,6 @@
   "CVE-2026-146857",
   "CVE-2026-155117",
   "CVE-2026-155111",
-  "CVE-2026-155112",
-  "CVE-2026-151754",
-  "CVE-2026-154269",
-  "CVE-2026-133146"
+  "CVE-2026-155112"
  ]
 }
