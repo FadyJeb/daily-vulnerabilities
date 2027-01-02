@@ -1,5 +1,5 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "failed": [],
  "items": [
   {
@@ -8,38 +8,13 @@
    "source": "The Hacker News"
   },
   {
-   "title": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
-   "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+   "title": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
+   "url": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
    "source": "The Hacker News"
   },
   {
-   "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
-   "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
-   "source": "The Hacker News"
-  },
-  {
-   "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
-   "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
-   "source": "The Hacker News"
-  },
-  {
-   "title": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
-   "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
-   "source": "The Hacker News"
-  },
-  {
-   "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
-   "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
-   "source": "The Hacker News"
-  },
-  {
-   "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
-   "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
-   "source": "BleepingComputer"
-  },
-  {
-   "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
-   "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+   "title": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+   "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
    "source": "BleepingComputer"
   }
  ],
@@ -65,16 +40,6 @@
   "CVE-2026-125615",
   "CVE-2026-144980",
   "CVE-2026-138442",
-  "CVE-2026-145459",
-  "CVE-2026-152070",
-  "CVE-2026-152079",
-  "CVE-2026-146888",
-  "CVE-2026-146879",
-  "CVE-2026-146868",
-  "CVE-2026-146859",
-  "CVE-2026-146857",
-  "CVE-2026-155117",
-  "CVE-2026-155111",
-  "CVE-2026-155112"
+  "CVE-2026-145459"
  ]
 }
